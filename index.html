@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frosty's Reservations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frosty's">
+<meta name="theme-color" content="#143628">
+<meta name="robots" content="noindex">
+</head>
+<body style="margin:0;background:#f6f4ef">
+<div id="root"><p id="ld" style="font:16px system-ui,sans-serif;padding:60px 20px;text-align:center;color:#555">Loading reservations...</p></div>
+<script>
+(function () {
+  var U = 'https://script.google.com/macros/s/AKfycbw_lV293i-Ga9QnYC29owrAQiSVE4eV6oimYHtH2_RawXEls5B7iO5ity5J_arQoFOoXg/exec';
+  fetch(U + '?asset=app', { credentials: 'omit' })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html');
+      var css = d.querySelectorAll('style'), js = d.querySelectorAll('script');
+      if (!js.length) throw new Error('no app');
+      css.forEach(function (s) { var x = document.createElement('style'); x.textContent = s.textContent; document.head.appendChild(x); });
+      document.getElementById('root').innerHTML = '';
+      js.forEach(function (s) { var x = document.createElement('script'); x.textContent = s.textContent; document.body.appendChild(x); });
+    })
+    .catch(function () { document.getElementById('ld').textContent = "Couldn't load the page. Check the internet connection, then reload."; });
+})();
+</script>
+</body>
+</html>
